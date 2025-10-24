@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber - Security Website</title>
+    
+    <!-- Google Font Import --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- All CSS styles are included in this <style> tag --><style>
+        :root {
+            --primary-red: #E50914; /* A slightly more modern red */
+            --dark-bg: #141414;
+            --text-color: #ffffff;
+            --light-gray: #E5E5E5;
+            --dark-gray: #333333;
+            --card-bg: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        .header {
+            background-color: transparent;
+            padding: 20px 0;
+            position: absolute;
+            width: 100%;
+            z-index: 100;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Scrolled state for header */
+        .header.scrolled {
+            background-color: rgba(20, 20, 20, 0.9);
+            position: fixed;
+            top: 0;
+            left: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-red);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            font-size: 28px;
+            color: var(--text-color);
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1001; /* Ensure toggle is above overlay */
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-nav-toggle.is-active {
+            transform: rotate(90deg);
+        }
+
+        /* --- Hero Section with Video Background --- */
+        .hero-section {
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden; /* Crucial for containing the video */
+        }
+
+        .video-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the video covers the entire area */
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        /* Dark overlay for hero content (above video) */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(20, 20, 20, 0.8) 0%, rgba(20, 20, 20, 0.4) 60%, rgba(20, 20, 20, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 2; /* Ensure content is above overlay */
+        }
+
+        .hero-section h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem); /* Responsive font size */
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-section h1 .highlight {
+            color: var(--primary-red);
+        }
+
+        .hero-section p {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--light-gray);
+            font-weight: 300;
+        }
+
+        .btn {
+            background-color: var(--primary-red);
+            color: var(--text-color);
+            padding: 15px 35px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background-color: #ff1a25;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4);
+        }
+
+        /* --- What We Offer Section --- */
+        .what-we-offer {
+            background-color: #0d0d0d;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 900;
+            margin-bottom: 60px;
+            color: var(--text-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Red underline for titles */
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -15px;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-red);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .service-item {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 20px;
+            font-weight: 600;
+            border-left: 5px solid var(--primary-red);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .service-item:hover {
+            transform: translateY(-10px);
+            background-color: var(--dark-gray);
+        }
+
+        .service-item .number {
+            color: var(--primary-red);
+            font-size: 28px;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary-red);
+            color: var(--primary-red);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-red);
+            color: var(--text-color);
+            box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4);
+        }
+
+        /* --- Our Mission Section --- */
+        .our-mission {
+            padding: 100px 0;
+            text-align: center;
+            background-color: var(--dark-bg);
+        }
+
+        .our-mission .section-subtitle {
+            font-size: 1rem;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .our-mission .section-main-title {
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 60px;
+            line-height: 1.3;
+        }
+
+        .our-mission .section-main-title .highlight {
+            color: var(--primary-red);
+        }
+
+        .mission-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .mission-item {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border-bottom: 5px solid var(--primary-red);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .mission-item:hover {
+            transform: translateY(-10px);
+            background-color: var(--dark-gray);
+        }
+
+        .mission-item img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        .mission-item h4 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .mission-item p {
+            color: var(--light-gray);
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        /* --- Our Team Section --- */
+        .our-team-section {
+            padding: 100px 0;
+            background-color: #0d0d0d;
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .team-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-header-photo {
+            display: block; /* Make it a block element */
+            margin: 40px auto 0 auto; /* Center it with auto margins */
+            width: 100%;
+            max-width: 600px; 
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .team-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .team-role {
+            font-size: 14px;
+            color: var(--primary-red);
+            font-weight: 600;
+        }
+
+
+        /* --- Features Section --- */
+        .features-section {
+            padding: 100px 0;
+            background-color: #0d0d0d;
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 100px;
+        }
+
+        .feature-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h3 {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .feature-text p {
+            font-size: 17px;
+            color: var(--light-gray);
+            font-weight: 300;
+        }
+
+        .feature-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .feature-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* --- URL Checker Section --- */
+        .url-checker-section {
+            padding: 100px 0;
+            background-color: var(--dark-bg);
+            text-align: center;
+        }
+
+        .url-checker-section .section-main-title {
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 40px;
+            line-height: 1.3;
+        }
+
+        .url-checker-section .section-main-title .highlight {
+            color: var(--primary-red);
+        }
+
+        #checker-form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+
+        #url-input {
+            flex: 1;
+            padding: 15px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 2px solid var(--dark-gray);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            min-width: 300px; /* Ensure it doesn't get too small */
+        }
+
+        #url-input:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            background-color: var(--card-bg); /* Explicitly set background on focus */
+            color: var(--text-color); /* Explicitly set text color on focus */
+        }
+
+        #checker-result {
+            margin-top: 20px; /* Reduced gap */
+            font-size: 1.2rem;
+            font-weight: 600;
+            min-height: 12em; /* Reduced gap */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container for the chart and text, hidden by default */
+        #result-visual-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hidden {
+            display: none !important; /* Utility class to hide/show */
+        }
+
+        /* CSS Property for animating the gradient */
+        @property --p {
+          syntax: '<percentage>';
+          inherits: true;
+          initial-value: 0%;
+        }
+
+        .pie-chart-container {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The animated progress part of the chart */
+        .pie-chart-progress {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            /* Use CSS variables for color and percentage */
+            background: conic-gradient(var(--color) var(--p), var(--dark-gray) 0);
+            transition: --p 1.5s ease-out;
+        }
+
+        /* Color classes for the chart */
+        .pie-chart-container.safe { --color: #28a745; }
+        .pie-chart-container.fraud { --color: var(--primary-red); }
+        .pie-chart-container.error { --color: #ffc107; }
+
+        /* The center "donut hole" */
+        .pie-chart-center {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: var(--dark-bg);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.2;
+        }
+
+        #result-percentage {
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        #result-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Match text color to chart color */
+        .pie-chart-container.safe #result-label,
+        .pie-chart-container.safe .result-text { color: #28a745; }
+
+        .pie-chart-container.fraud #result-label,
+        .pie-chart-container.fraud .result-text { color: var(--primary-red); }
+
+        .pie-chart-container.error #result-label,
+        .pie-chart-container.error .result-text { color: #ffc107; }
+
+        .result-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            max-width: 500px;
+        }
+
+        /* Status messages for the initial text */
+        #checker-initial-message.result-error { color: #ffc107; }
+        #checker-initial-message.result-loading { color: var(--light-gray); }
+
+
+        /* Result message styling */
+        .result-real {
+            color: #28a745; /* Green */
+        }
+        .result-fraud {
+            color: var(--primary-red); /* Red */
+        }
+        .result-error {
+            color: #ffc107; /* Yellow */
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--dark-bg);
+            padding: 80px 0 40px;
+            border-top: 1px solid var(--dark-gray);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-brand {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-brand .logo {
+            font-size: 36px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer-brand p {
+            color: var(--light-gray);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .footer-contact,
+        .footer-social {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-contact p {
+            color: var(--light-gray);
+            margin-bottom: 8px;
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        .footer-social ul {
+            list-style: none;
+        }
+
+        .footer-social li {
+            margin-bottom: 10px;
+        }
+
+        .footer-social a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: var(--primary-red);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none; /* Hide for mobile by default */
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(20, 20, 20, 0.98); /* Near-opaque dark background */
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                padding: 0;
+                margin: 0;
+            }
+
+            .nav-links.active {
+                display: flex; /* Show when active */
+            }
+
+            .nav-links li {
+                margin: 20px 0; /* Space out mobile links */
+            }
+
+            .nav-links a {
+                font-size: 24px; /* Make mobile links larger */
+            }
+
+            .mobile-nav-toggle {
+                display: block; /* Show hamburger icon */
+            }
+
+            .feature-row {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .feature-row.reverse {
+                flex-direction: column;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+ 
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-points {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links li {
+                margin: 0 10px 10px;
+            }
+            
+            .service-item {
+                font-size: 18px;
+                padding: 25px;
+            }
+
+            .mission-item h4 {
+                font-size: 20px;
+            }
+            
+            .team-card {
+                padding: 20px;
+            }
+            
+            .team-photo {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body id="home">
+
+    <!-- Header Section --><header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#home" class="logo">CYBER</a>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#team">Our Team</a></li>
+                    <li><a href="#plans">Plans</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#checker">URL Checker</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <!-- Basic Mobile Toggle (no JS functionality added for this) --><button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                    &#9776; <!-- Hamburger Icon --></button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section --><section class="hero-section">
+        <!-- Video Background Element --><video autoplay muted loop class="video-background">
+            <source src="background (1).mp4" type="video/mp4">
+            <!-- Fallback for browsers that don't support the video tag -->Your browser does not support the video tag.
+        </video>
+        
+        <div class="container">
+            <h1>A Cyber Attack Can <br><span class="highlight">Hit Any Company</span></h1>
+            <p>At the end of the day, going forward, a new normal that has evolved from generation X is on the runway heading towards a streamlined cloud solution.</p>
+            <a href="#what-we-offer" class="btn">WHAT WE OFFER</a>
+        </div>
+    </section>
+
+    <!-- What We Offer Section --><section class="what-we-offer" id="what-we-offer">
+        <div class="container">
+            <h2 class="section-title">WHAT WE OFFER</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <span class="number">01</span> Backup & Recovery
+                </div>
+                <div class="service-item">
+                    <span class="number">02</span> Network Service
+                </div>
+                <div class="service-item">
+                    <span class="number">03</span> Stability Fixes
+                </div>
+                <div class="service-item">
+                    <span class="number">04</span> System Administration
+                </div>
+                <div class="service-item">
+                    <span class="number">05</span> Server Migration
+                </div>
+                <div class="service-item">
+                    <span class="number">06</span> Technical Consultation
+                </div>
+            </div>
+            <a href="#about" class="btn btn-secondary">About Service</a>
+        </div>
+    </section>
+
+    <!-- URL Checker Section --><section class="url-checker-section" id="checker">
+        <div class="container">
+            <h2 class="section-main-title">Check a URL for <span class="highlight">Safety</span></h2>
+            <form id="checker-form">
+                <input type="text" id="url-input" placeholder="Enter website URL (e.g., google.com)">
+                <button type="submit" class="btn">Check URL</button>
+            </form>
+            <div id="checker-result">
+                <!-- This will hold the "Please enter a URL" or "Checking..." message -->
+                <div id="checker-initial-message"></div>
+        
+                <!-- This container holds the chart and is hidden by default -->
+                <div id="result-visual-container" class="hidden">
+                    <div class="pie-chart-container" id="pie-chart-container">
+                        <div class="pie-chart-progress" id="pie-chart-progress"></div>
+                        <div class="pie-chart-center">
+                            <span id="result-percentage">0%</span>
+                            <span id="result-label">...</span>
+                        </div>
+                    </div>
+                    <div id="result-message-text" class="result-text"></div>
+                </div>
+            </div>
+            <p style="color: var(--dark-gray); font-size: 0.9rem; margin-top: 15px;">*This is a demo checker. It does not provide real security analysis.</p>
+        </div>
+    </section>
+
+    <!-- Our Mission Section --><section class="our-mission" id="about">
+        <div class="container">
+            <h3 class="section-subtitle">OUR MISSION</h3>
+            <h2 class="section-main-title">We Tackle <span class="highlight">Complex Challenges</span> with <br> <span class="highlight">Tailored Solutions</span></h2>
+            <div class="mission-points">
+                <div class="mission-item">
+                    <!-- Placeholder icon --><img src="https://placehold.co/60x60/E50914/ffffff?text=Icon" alt="Backup & Recovery Icon">
+                    <h4>Backup & Recovery</h4>
+                    <p>Organically grow the holistic world view of disruptive innovation via workplace diversity and empowerment.</p>
+                </div>
+                <div class="mission-item">
+                    <!-- Placeholder icon --><img src="https://placehold.co/60x60/E50914/ffffff?text=Icon" alt="Full Server Security Icon">
+                    <h4>Full Server Security</h4>
+                    <p>Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition.</p>
+                </div>
+                <div class="mission-item">
+                    <!-- Placeholder icon --><img src="https://placehold.co/60x60/E50914/ffffff?text=Icon" alt="Stability Improvements Icon">
+                    <h4>Stability Improvements</h4>
+                    <p>Nanotechnology immersion along the information highway will close the loop on focusing solely on the bottom line.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team Section --><section class="our-team-section" id="team">
+        <div class="container">
+            <h2 class="section-title">MEET OUR TEAM</h2>
+            <img src="image-84.webp" alt="Our Team Photo" class="team-header-photo">
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-card">
+                    <h4 class="team-name">Prashant Chaurasia</h4>
+                    <p class="team-role">Lead Security Analyst</p>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="team-card">
+                    <h4 class="team-name">Rahul Choudhary</h4>
+                    <p class="team-role">Network Engineer</p>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="team-card">
+                    <h4 class="team-name">Rajeev Chauhan</h4>
+                    <p class="team-role">Threat Specialist</p>
+                </div>
+                <!-- Team Member 4 -->
+                <div class="team-card">
+                    <h4 class="team-name">Aayush Gupta</h4>
+                    <p class="team-role">Incident Responder</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section --><section class="features-section" id="how-it-works">
+        <div class="container">
+            <!-- Feature Row 1 --><div class="feature-row">
+                <div class="feature-text">
+                    <h3>Powerful Flexible <br> Software</h3>
+                    <p>Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs.</p>
+                </div>
+                <div class="feature-image">
+                    <!-- Placeholder image --><img src="image-85.webp" alt="Software Screenshot">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer --><footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo">CYBER</span>
+                    <p>Keep In Touch</p>
+                </div>
+                <div class="footer-contact">
+                    <p>8201 SW 44th St, Oklahoma City, OK</p>
+                    <p>Tue-Sun: 10:00-18:00 Mon - Day Off</p>
+                    <p>+312 123 4567</p>
+                    <p>info@example.com</p>
+                    <br>
+                    <p><strong>Support Office</strong></p>
+                    <p>8201 SW 44th St, Oklahoma City, OK</p>
+                    <p>+312 123 4567</p>
+                    <p>support@example.com</p>
+                </div>
+                <div class="footer-social">
+                    <ul>
+                        <li><a href="#">INSTAGRAM</a></li>
+                        <li><a href="#">TWITTER</a></li>
+                        <li><a href="#">FACEBOOK</a></li>
+                        <li><a href="#">LINKEDIN</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- All JavaScript is included in this <script> tag --><script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('header');
+            const navLinks = document.getElementById('nav-links');
+            const navToggle = document.getElementById('mobile-nav-toggle');
+            
+            // --- Elements for URL Checker ---
+            const checkerForm = document.getElementById('checker-form');
+            const urlInput = document.getElementById('url-input');
+            const checkerResultContainer = document.getElementById('checker-result');
+            const checkerInitialMessage = document.getElementById('checker-initial-message');
+            const resultVisualContainer = document.getElementById('result-visual-container');
+            const pieChartContainer = document.getElementById('pie-chart-container');
+            const pieChartProgress = document.getElementById('pie-chart-progress');
+            const resultPercentage = document.getElementById('result-percentage');
+            const resultLabel = document.getElementById('result-label');
+            const resultMessageText = document.getElementById('result-message-text');
+            // --- End URL Checker Elements ---
+
+            // Add a class to the header on scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) { // Add 'scrolled' class after 50px scroll
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // --- Helper function to animate percentage counter ---
+            function animateValue(element, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    element.textContent = Math.floor(progress * (end - start) + start) + '%';
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            // --- Updated URL Checker Logic ---
+            if (checkerForm) {
+                checkerForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const url = urlInput.value.trim().toLowerCase();
+                    
+                    // 1. Clear previous results and show "Checking..."
+                    resultVisualContainer.classList.add('hidden'); // Hide chart
+                    checkerInitialMessage.classList.remove('result-error');
+                    checkerInitialMessage.classList.add('result-loading');
+                    checkerInitialMessage.textContent = 'Checking...';
+                    
+                    if (url === '') {
+                        checkerInitialMessage.textContent = 'Please enter a URL.';
+                        checkerInitialMessage.classList.remove('result-loading');
+                        checkerInitialMessage.classList.add('result-error');
+                        return;
+                    }
+
+                    // --- Simulated Logic ---
+                    const safeSites = ['google.com', 'facebook.com', 'youtube.com', 'wikipedia.org'];
+                    const fraudSites = ['paypa1.com', 'google-login.net', 'amaz0n-support.com', 'bankofamerlca.com'];
+
+                    let foundSafe = safeSites.some(site => url.includes(site));
+                    let foundFraud = fraudSites.some(site => url.includes(site));
+
+                    let percentage = 0;
+                    let label = '';
+                    let message = '';
+                    let statusClass = '';
+
+                    if (foundFraud) {
+                        percentage = 15; // Low safety score
+                        label = 'Fraud';
+                        message = `Warning: "${url}" appears to be a fraudulent site!`;
+                        statusClass = 'fraud';
+                    } else if (foundSafe) {
+                        percentage = 95; // High safety score
+                        label = 'Safe';
+                        message = `Success: "${url}" appears to be a real, safe site.`;
+                        statusClass = 'safe';
+                    } else {
+                        percentage = 50; // Unknown score
+                        label = 'Unknown';
+                        message = `Result: We could not determine the status of "${url}". Please browse with caution.`;
+                        statusClass = 'error';
+                    }
+                    // --- End Simulated Logic ---
+
+                    // 2. Simulate a delay for the "Checking..." message
+                    setTimeout(() => {
+                        // 3. Hide initial message and show the chart
+                        checkerInitialMessage.textContent = '';
+                        checkerInitialMessage.classList.remove('result-loading');
+                        resultVisualContainer.classList.remove('hidden');
+
+                        // 4. Update Chart and Text
+                        pieChartContainer.className = 'pie-chart-container'; // Reset classes
+                        pieChartContainer.classList.add(statusClass);
+                        
+                        resultLabel.textContent = label;
+                        resultMessageText.textContent = message;
+                        
+                        // 5. Animate pie chart and percentage
+                        // Set start point for animation
+                        pieChartProgress.style.setProperty('--p', '0%');
+                        
+                        // A small delay ensures the transition triggers correctly
+                        setTimeout(() => {
+                            pieChartProgress.style.setProperty('--p', percentage + '%');
+                            animateValue(resultPercentage, 0, percentage, 1500); // Animate text
+                        }, 100);
+
+                    }, 1500); // 1.5 second "checking" delay
+                });
+            }
+            // --- End URL Checker Logic ---
+
+            // Toggle Mobile Navigation
+            if (navToggle && navLinks) {
+                navToggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    navToggle.classList.toggle('is-active');
+
+                    // Change icon to 'X' or '☰'
+                    if (navLinks.classList.contains('active')) {
+                        navToggle.innerHTML = '&times;'; // 'X' icon
+                        // Prevent scrolling when mobile nav is open
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        navToggle.innerHTML = '&#9776;'; // 'Hamburger' icon
+                        // Allow scrolling again
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+
+                        // If mobile nav is open, close it after clicking a link
+                        if (navLinks.classList.contains('active')) {
+                            navLinks.classList.remove('active');
+                            navToggle.classList.remove('is-active');
+                            navToggle.innerHTML = '&#9776;';
+                            document.body.style.overflow = 'auto';
+                        }
+                    }
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
